@@ -1,0 +1,1261 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Honorat Rodéo Megnikpa — Engagement, Vision, Proximité</title>
+<meta name="description" content="Site officiel de Honorat Rodéo Megnikpa, Deuxième Adjoint au Maire de Lokossa, Cadre UPR et Fondateur de la Fondation Rodéo Megnikpa au Bénin." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Jost:wght@300;400;500;600&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet" />
+
+<style>
+/* ===================== RESET & BASE ===================== */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; font-size: 16px; }
+
+:root {
+  --or:        #B8860B;
+  --or-clair:  #D4A843;
+  --or-pale:   #F5E6C0;
+  --vert:      #1C4532;
+  --vert-med:  #276749;
+  --vert-doux: #48926E;
+  --creme:     #FAF6EE;
+  --blanc:     #FFFFFF;
+  --texte:     #1A2320;
+  --texte-sec: #4A5E58;
+  --bord:      rgba(184,134,11,.2);
+}
+
+body {
+  font-family: 'Jost', sans-serif;
+  background: var(--creme);
+  color: var(--texte);
+  overflow-x: hidden;
+}
+
+/* ===================== INTRO LOADING ===================== */
+#intro {
+  position: fixed; inset: 0; z-index: 9999;
+  background: var(--vert);
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  transition: opacity .8s ease, visibility .8s ease;
+}
+#intro.fade-out { opacity: 0; visibility: hidden; }
+
+.intro-emblem {
+  width: 120px; height: 120px;
+  border: 2px solid var(--or);
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 2.6rem; font-weight: 700;
+  color: var(--or);
+  margin-bottom: 28px;
+  opacity: 0; transform: scale(.5);
+  animation: emblemPop .9s cubic-bezier(.34,1.56,.64,1) .3s forwards;
+}
+@keyframes emblemPop {
+  to { opacity: 1; transform: scale(1); }
+}
+
+.intro-name {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(1.4rem, 4vw, 2.2rem);
+  color: var(--blanc);
+  letter-spacing: .08em;
+  opacity: 0; transform: translateY(20px);
+  animation: slideUp .8s ease .9s forwards;
+}
+.intro-sub {
+  font-size: .85rem; font-weight: 300;
+  color: var(--or-clair); letter-spacing: .25em;
+  text-transform: uppercase;
+  margin-top: 8px;
+  opacity: 0; transform: translateY(20px);
+  animation: slideUp .8s ease 1.1s forwards;
+}
+.intro-bar {
+  width: 200px; height: 2px;
+  background: rgba(255,255,255,.15);
+  border-radius: 99px;
+  margin-top: 40px; overflow: hidden;
+  opacity: 0; animation: fadeIn .5s ease 1.2s forwards;
+}
+.intro-bar::after {
+  content: ''; display: block;
+  height: 100%; background: var(--or);
+  width: 0; border-radius: 99px;
+  animation: barFill 1.5s ease 1.3s forwards;
+}
+@keyframes barFill { to { width: 100%; } }
+@keyframes slideUp { to { opacity: 1; transform: translateY(0); } }
+@keyframes fadeIn  { to { opacity: 1; } }
+
+/* ===================== NAV ===================== */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+  padding: 16px 5%;
+  display: flex; align-items: center; justify-content: space-between;
+  transition: background .4s, box-shadow .4s, padding .3s;
+}
+nav.scrolled {
+  background: rgba(28,69,50,.97);
+  box-shadow: 0 4px 30px rgba(0,0,0,.2);
+  padding: 12px 5%;
+}
+.nav-logo {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.5rem; font-weight: 700;
+  color: var(--or-clair);
+  text-decoration: none; letter-spacing: .05em;
+}
+.nav-links { display: flex; gap: 32px; list-style: none; }
+.nav-links a {
+  color: rgba(255,255,255,.85); text-decoration: none;
+  font-size: .85rem; font-weight: 500;
+  letter-spacing: .1em; text-transform: uppercase;
+  transition: color .3s;
+  position: relative; padding-bottom: 4px;
+}
+.nav-links a::after {
+  content: ''; position: absolute; left: 0; bottom: 0;
+  width: 0; height: 1.5px; background: var(--or-clair);
+  transition: width .3s;
+}
+.nav-links a:hover { color: var(--or-clair); }
+.nav-links a:hover::after { width: 100%; }
+
+.hamburger {
+  display: none; flex-direction: column; gap: 5px; cursor: pointer; background: none; border: none;
+}
+.hamburger span { display: block; width: 28px; height: 2px; background: var(--or-clair); border-radius: 2px; transition: .3s; }
+
+.mobile-menu {
+  display: none; position: fixed; inset: 0; background: var(--vert);
+  z-index: 999; flex-direction: column; align-items: center; justify-content: center; gap: 36px;
+}
+.mobile-menu.open { display: flex; }
+.mobile-menu a {
+  color: var(--blanc); text-decoration: none; font-size: 1.4rem;
+  font-family: 'Cormorant Garamond', serif; font-weight: 600;
+  letter-spacing: .08em;
+}
+.mobile-close {
+  position: absolute; top: 20px; right: 24px;
+  font-size: 2rem; color: var(--or); background: none; border: none; cursor: pointer;
+}
+
+/* ===================== HERO ===================== */
+#accueil {
+  min-height: 100vh;
+  background: linear-gradient(150deg, var(--vert) 0%, var(--vert-med) 60%, #1a3d2b 100%);
+  position: relative; overflow: hidden;
+  display: flex; align-items: center;
+}
+.hero-pattern {
+  position: absolute; inset: 0;
+  background-image:
+    radial-gradient(circle at 20% 50%, rgba(184,134,11,.08) 0%, transparent 50%),
+    radial-gradient(circle at 80% 20%, rgba(184,134,11,.06) 0%, transparent 40%);
+}
+.hero-lines {
+  position: absolute; inset: 0; overflow: hidden;
+  pointer-events: none;
+}
+.hero-lines::before {
+  content: '';
+  position: absolute; top: -200px; right: -100px;
+  width: 700px; height: 700px;
+  border: 1px solid rgba(184,134,11,.12);
+  border-radius: 50%;
+  animation: rotate 40s linear infinite;
+}
+.hero-lines::after {
+  content: '';
+  position: absolute; top: -50px; right: 50px;
+  width: 500px; height: 500px;
+  border: 1px solid rgba(184,134,11,.08);
+  border-radius: 50%;
+  animation: rotate 28s linear infinite reverse;
+}
+@keyframes rotate { to { transform: rotate(360deg); } }
+
+.hero-inner {
+  position: relative; z-index: 2;
+  width: 100%; max-width: 1200px; margin: 0 auto;
+  padding: 120px 5% 80px;
+  display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center;
+}
+
+.hero-content { color: var(--blanc); }
+.hero-badge {
+  display: inline-flex; align-items: center; gap: 10px;
+  background: rgba(184,134,11,.18); border: 1px solid rgba(184,134,11,.35);
+  border-radius: 40px; padding: 6px 18px;
+  font-size: .78rem; letter-spacing: .18em; text-transform: uppercase;
+  color: var(--or-clair); margin-bottom: 28px;
+  opacity: 0; transform: translateY(16px);
+  animation: slideUp .7s ease 2.8s forwards;
+}
+.hero-badge::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: var(--or); }
+
+.hero-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(2.4rem, 5vw, 4rem);
+  font-weight: 700; line-height: 1.1;
+  margin-bottom: 20px;
+  opacity: 0; transform: translateY(20px);
+  animation: slideUp .8s ease 3s forwards;
+}
+.hero-title span { color: var(--or-clair); font-style: italic; }
+
+.hero-desc {
+  font-size: 1.05rem; font-weight: 300; line-height: 1.8;
+  color: rgba(255,255,255,.8); max-width: 480px;
+  margin-bottom: 40px;
+  opacity: 0; transform: translateY(20px);
+  animation: slideUp .8s ease 3.2s forwards;
+}
+
+.hero-actions {
+  display: flex; gap: 16px; flex-wrap: wrap;
+  opacity: 0; transform: translateY(20px);
+  animation: slideUp .8s ease 3.4s forwards;
+}
+.btn-primary {
+  background: var(--or); color: var(--vert);
+  padding: 14px 32px; border-radius: 40px;
+  text-decoration: none; font-weight: 600; font-size: .9rem;
+  letter-spacing: .06em; transition: all .3s;
+  box-shadow: 0 8px 24px rgba(184,134,11,.35);
+}
+.btn-primary:hover { transform: translateY(-3px); box-shadow: 0 14px 36px rgba(184,134,11,.45); }
+.btn-ghost {
+  border: 1.5px solid rgba(255,255,255,.4); color: var(--blanc);
+  padding: 14px 32px; border-radius: 40px;
+  text-decoration: none; font-weight: 400; font-size: .9rem;
+  letter-spacing: .06em; transition: all .3s;
+}
+.btn-ghost:hover { border-color: var(--or-clair); color: var(--or-clair); transform: translateY(-3px); }
+
+.hero-photo-wrap {
+  position: relative; display: flex; justify-content: flex-end;
+  opacity: 0; transform: translateX(30px);
+  animation: slideLeft .9s ease 3s forwards;
+}
+@keyframes slideLeft { to { opacity: 1; transform: translateX(0); } }
+
+.hero-photo-frame {
+  position: relative; width: clamp(260px, 35vw, 440px);
+}
+.hero-photo-frame::before {
+  content: '';
+  position: absolute; inset: -12px;
+  border: 2px solid rgba(184,134,11,.3);
+  border-radius: 4px 60px 4px 60px;
+}
+.hero-photo-frame::after {
+  content: '';
+  position: absolute; inset: -24px;
+  border: 1px solid rgba(184,134,11,.12);
+  border-radius: 4px 80px 4px 80px;
+}
+.hero-photo-frame img {
+  width: 100%; aspect-ratio: 3/4; object-fit: cover;
+  border-radius: 4px 56px 4px 56px;
+  display: block; filter: brightness(1.02) contrast(1.04);
+}
+.hero-stat-pill {
+  position: absolute; bottom: 32px; left: -32px;
+  background: var(--blanc); border-radius: 16px;
+  padding: 14px 20px;
+  box-shadow: 0 20px 50px rgba(0,0,0,.2);
+  display: flex; flex-direction: column; gap: 2px;
+  animation: float 4s ease-in-out infinite;
+}
+@keyframes float { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-8px)} }
+.hero-stat-pill strong {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.5rem; color: var(--vert);
+}
+.hero-stat-pill span { font-size: .72rem; color: var(--texte-sec); letter-spacing: .08em; text-transform: uppercase; }
+
+.hero-stat-pill2 {
+  position: absolute; top: 40px; right: -20px;
+  background: var(--or); border-radius: 16px;
+  padding: 12px 18px;
+  box-shadow: 0 20px 40px rgba(184,134,11,.4);
+  display: flex; flex-direction: column; gap: 2px;
+  animation: float 4s ease-in-out 1.5s infinite;
+}
+.hero-stat-pill2 strong { font-family: 'Playfair Display', serif; font-size: 1.2rem; color: var(--vert); }
+.hero-stat-pill2 span { font-size: .7rem; color: var(--vert); opacity: .8; letter-spacing: .08em; text-transform: uppercase; }
+
+/* ===================== SECTION GÉNÉRIQUE ===================== */
+section { padding: 90px 5%; }
+.section-inner { max-width: 1200px; margin: 0 auto; }
+
+.section-tag {
+  display: inline-block;
+  font-size: .75rem; letter-spacing: .25em; text-transform: uppercase;
+  color: var(--or); font-weight: 600;
+  margin-bottom: 12px;
+}
+.section-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(2rem, 4vw, 3rem);
+  font-weight: 700; line-height: 1.2;
+  color: var(--vert);
+  margin-bottom: 20px;
+}
+.section-title span { color: var(--or); font-style: italic; }
+.section-divider {
+  width: 60px; height: 3px;
+  background: linear-gradient(90deg, var(--or), var(--or-clair));
+  border-radius: 2px; margin-bottom: 40px;
+}
+
+/* ===================== À PROPOS ===================== */
+#apropos { background: var(--blanc); }
+
+.about-grid {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center;
+}
+.about-photos {
+  position: relative; height: 500px;
+}
+.ap-photo {
+  position: absolute; border-radius: 12px;
+  object-fit: cover; box-shadow: 0 20px 60px rgba(0,0,0,.12);
+  transition: transform .4s;
+}
+.ap-photo:hover { transform: scale(1.03); }
+.ap-photo.main  { width: 68%; height: 78%; top: 0; left: 0; border-radius: 4px 48px 4px 4px; }
+.ap-photo.sec   { width: 50%; height: 55%; bottom: 0; right: 0; border-radius: 48px 4px 4px 4px; border: 4px solid var(--blanc); }
+.ap-badge {
+  position: absolute; bottom: 60px; left: 62%;
+  background: var(--vert); color: var(--blanc);
+  padding: 10px 18px; border-radius: 12px;
+  font-size: .78rem; font-weight: 600; letter-spacing: .06em;
+  box-shadow: 0 12px 30px rgba(28,69,50,.3);
+}
+
+.about-text p {
+  color: var(--texte-sec); line-height: 1.9; font-size: 1rem; margin-bottom: 20px;
+}
+.about-text p strong { color: var(--vert); font-weight: 600; }
+
+.about-roles { margin-top: 36px; display: flex; flex-direction: column; gap: 16px; }
+.role-item {
+  display: flex; align-items: flex-start; gap: 16px;
+  padding: 18px; border-radius: 12px;
+  background: var(--creme);
+  border-left: 3px solid var(--or);
+  transition: transform .3s, box-shadow .3s;
+}
+.role-item:hover { transform: translateX(6px); box-shadow: 0 8px 24px rgba(0,0,0,.07); }
+.role-icon {
+  width: 42px; height: 42px; border-radius: 10px;
+  background: linear-gradient(135deg, var(--vert), var(--vert-doux));
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0; font-size: 1.2rem;
+}
+.role-text strong { display: block; font-size: .9rem; color: var(--vert); font-weight: 600; margin-bottom: 2px; }
+.role-text span { font-size: .8rem; color: var(--texte-sec); }
+
+/* ===================== CHIFFRES ===================== */
+#chiffres {
+  background: linear-gradient(135deg, var(--vert) 0%, var(--vert-med) 100%);
+  padding: 80px 5%; position: relative; overflow: hidden;
+}
+#chiffres::before {
+  content: ''; position: absolute; top: -100px; left: -100px;
+  width: 400px; height: 400px;
+  background: radial-gradient(circle, rgba(184,134,11,.12), transparent 70%);
+}
+.stats-grid {
+  max-width: 1200px; margin: 0 auto;
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: 2px;
+}
+.stat-card {
+  text-align: center; padding: 48px 24px;
+  border-right: 1px solid rgba(255,255,255,.1);
+}
+.stat-card:last-child { border-right: none; }
+.stat-num {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(2.4rem, 4vw, 3.5rem);
+  color: var(--or-clair); font-weight: 700;
+  display: block; margin-bottom: 6px;
+}
+.stat-label { font-size: .82rem; color: rgba(255,255,255,.7); letter-spacing: .1em; text-transform: uppercase; }
+.stat-desc { font-size: .78rem; color: rgba(255,255,255,.45); margin-top: 6px; }
+
+/* ===================== FONDATION ===================== */
+#fondation { background: var(--creme); }
+
+.fondation-intro {
+  max-width: 700px; margin: 0 auto 60px; text-align: center;
+}
+.fondation-intro p { color: var(--texte-sec); font-size: 1.05rem; line-height: 1.8; }
+
+.fondation-grid {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px;
+}
+.fond-card {
+  background: var(--blanc);
+  border-radius: 20px; padding: 40px 32px;
+  position: relative; overflow: hidden;
+  transition: transform .4s, box-shadow .4s;
+  border: 1px solid var(--bord);
+}
+.fond-card:hover { transform: translateY(-10px); box-shadow: 0 30px 70px rgba(28,69,50,.12); }
+.fond-card::before {
+  content: ''; position: absolute;
+  top: 0; left: 0; right: 0; height: 4px;
+  background: linear-gradient(90deg, var(--or), var(--or-clair));
+}
+.fond-icon-wrap {
+  width: 70px; height: 70px; border-radius: 20px;
+  background: linear-gradient(135deg, var(--or-pale), rgba(184,134,11,.08));
+  display: flex; align-items: center; justify-content: center;
+  font-size: 2rem; margin-bottom: 24px;
+}
+.fond-card h3 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.5rem; font-weight: 700;
+  color: var(--vert); margin-bottom: 14px;
+}
+.fond-card p { color: var(--texte-sec); font-size: .92rem; line-height: 1.75; }
+.fond-card ul { list-style: none; margin-top: 16px; display: flex; flex-direction: column; gap: 10px; }
+.fond-card ul li {
+  display: flex; align-items: flex-start; gap: 10px;
+  font-size: .88rem; color: var(--texte-sec);
+}
+.fond-card ul li::before { content: '✦'; color: var(--or); font-size: .6rem; margin-top: 4px; flex-shrink: 0; }
+
+.fond-photo-section {
+  margin-top: 60px; display: grid;
+  grid-template-columns: 1fr 1fr 1fr; gap: 16px;
+}
+.fond-photo {
+  border-radius: 16px; overflow: hidden;
+  aspect-ratio: 4/3;
+  position: relative;
+}
+.fond-photo img { width: 100%; height: 100%; object-fit: cover; transition: transform .6s; }
+.fond-photo:hover img { transform: scale(1.05); }
+.fond-photo.tall { grid-row: span 2; aspect-ratio: auto; }
+.fond-photo.tall img { height: 100%; }
+.fond-photo-caption {
+  position: absolute; bottom: 0; left: 0; right: 0;
+  background: linear-gradient(to top, rgba(28,69,50,.85), transparent);
+  color: var(--blanc); padding: 20px 16px 14px;
+  font-size: .8rem; font-weight: 500;
+}
+
+/* ===================== ZONES ===================== */
+#zones { background: var(--blanc); }
+
+.zones-layout {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: start;
+}
+.zones-map-placeholder {
+  background: linear-gradient(135deg, var(--creme), var(--or-pale));
+  border-radius: 20px; padding: 40px;
+  border: 1px solid var(--bord); position: relative; overflow: hidden;
+}
+.zones-map-placeholder::before {
+  content: '🗺️';
+  position: absolute; font-size: 15rem; opacity: .04;
+  right: -40px; bottom: -40px; line-height: 1;
+}
+.zone-item {
+  display: flex; align-items: flex-start; gap: 20px;
+  padding: 20px; margin-bottom: 12px;
+  border-radius: 14px; background: var(--blanc);
+  border: 1px solid var(--bord);
+  transition: transform .3s, box-shadow .3s;
+}
+.zone-item:hover { transform: translateX(8px); box-shadow: 0 8px 28px rgba(0,0,0,.07); }
+.zone-num {
+  width: 44px; height: 44px; border-radius: 12px;
+  background: var(--vert); color: var(--or-clair);
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'Cormorant Garamond', serif; font-size: 1.4rem; font-weight: 700;
+  flex-shrink: 0;
+}
+.zone-name { font-weight: 600; color: var(--vert); margin-bottom: 4px; }
+.zone-desc { font-size: .84rem; color: var(--texte-sec); line-height: 1.6; }
+
+.zones-right .section-title { margin-bottom: 12px; }
+.zones-right p { color: var(--texte-sec); line-height: 1.8; margin-bottom: 28px; }
+
+/* ===================== GALERIE ===================== */
+#galerie { background: var(--creme); }
+
+.galerie-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-template-rows: auto;
+  gap: 14px;
+}
+.g-photo {
+  border-radius: 16px; overflow: hidden;
+  position: relative; cursor: pointer;
+}
+.g-photo img { width: 100%; height: 100%; object-fit: cover; transition: transform .5s; display: block; }
+.g-photo:hover img { transform: scale(1.06); }
+.g-photo.span2 { grid-column: span 2; }
+.g-photo .g-overlay {
+  position: absolute; inset: 0;
+  background: linear-gradient(to top, rgba(28,69,50,.65), transparent 50%);
+  opacity: 0; transition: opacity .4s;
+  display: flex; align-items: flex-end; padding: 20px;
+  color: var(--blanc); font-size: .85rem; font-weight: 500;
+}
+.g-photo:hover .g-overlay { opacity: 1; }
+
+/* ===================== POLITIQUE ===================== */
+#politique {
+  background: linear-gradient(135deg, var(--vert) 0%, #1a3d2b 100%);
+  position: relative; overflow: hidden;
+}
+#politique::after {
+  content: '"';
+  position: absolute; right: 5%; bottom: -60px;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 25rem; color: rgba(255,255,255,.03); line-height: 1;
+  pointer-events: none;
+}
+
+.pol-content { color: var(--blanc); }
+.pol-content .section-tag { color: var(--or-clair); }
+.pol-content .section-title { color: var(--blanc); }
+.pol-content .section-divider { background: linear-gradient(90deg, var(--or-clair), transparent); }
+
+.pol-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; margin-top: 40px; }
+.pol-card {
+  background: rgba(255,255,255,.06);
+  border: 1px solid rgba(255,255,255,.1);
+  border-radius: 20px; padding: 36px;
+  backdrop-filter: blur(8px);
+  transition: background .3s, transform .3s;
+}
+.pol-card:hover { background: rgba(255,255,255,.1); transform: translateY(-4px); }
+.pol-card-icon { font-size: 2.2rem; margin-bottom: 16px; }
+.pol-card h3 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.4rem; color: var(--or-clair);
+  margin-bottom: 12px;
+}
+.pol-card p { color: rgba(255,255,255,.75); font-size: .9rem; line-height: 1.75; }
+.pol-card .pol-tag {
+  display: inline-block; margin-top: 16px;
+  font-size: .72rem; letter-spacing: .15em; text-transform: uppercase;
+  color: var(--or-clair); background: rgba(184,134,11,.18);
+  border: 1px solid rgba(184,134,11,.3); border-radius: 30px; padding: 5px 14px;
+}
+
+.pol-photo-col {
+  position: relative;
+}
+.pol-photo-col img {
+  width: 100%; height: 500px; object-fit: cover;
+  border-radius: 4px 60px 4px 60px;
+  box-shadow: 0 40px 90px rgba(0,0,0,.3);
+}
+
+/* ===================== CONTACT ===================== */
+#contact { background: var(--blanc); }
+
+.contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: start; }
+.contact-info p { color: var(--texte-sec); font-size: 1rem; line-height: 1.8; margin-bottom: 36px; }
+
+.contact-items { display: flex; flex-direction: column; gap: 20px; }
+.c-item {
+  display: flex; align-items: flex-start; gap: 18px;
+  padding: 20px; border-radius: 14px;
+  border: 1px solid var(--bord);
+  transition: box-shadow .3s;
+}
+.c-item:hover { box-shadow: 0 8px 30px rgba(0,0,0,.08); }
+.c-icon {
+  width: 46px; height: 46px; border-radius: 12px;
+  background: linear-gradient(135deg, var(--vert), var(--vert-doux));
+  color: var(--or-clair); display: flex; align-items: center; justify-content: center;
+  font-size: 1.1rem; flex-shrink: 0;
+}
+.c-label { font-size: .75rem; letter-spacing: .1em; text-transform: uppercase; color: var(--or); font-weight: 600; margin-bottom: 4px; }
+.c-val { color: var(--texte); font-size: .95rem; }
+
+.contact-form-wrap {
+  background: var(--creme); border-radius: 24px; padding: 40px;
+  border: 1px solid var(--bord);
+}
+.contact-form-wrap h3 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.6rem; color: var(--vert); margin-bottom: 28px;
+}
+.form-group { margin-bottom: 20px; }
+.form-group label { display: block; font-size: .8rem; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--vert); margin-bottom: 8px; }
+.form-group input,
+.form-group textarea,
+.form-group select {
+  width: 100%; padding: 14px 18px;
+  border: 1.5px solid var(--bord);
+  border-radius: 12px; font-family: 'Jost', sans-serif; font-size: .95rem;
+  color: var(--texte); background: var(--blanc);
+  transition: border-color .3s, box-shadow .3s; outline: none;
+}
+.form-group input:focus,
+.form-group textarea:focus {
+  border-color: var(--vert); box-shadow: 0 0 0 3px rgba(28,69,50,.08);
+}
+.form-group textarea { resize: vertical; min-height: 120px; }
+.btn-submit {
+  width: 100%; padding: 16px;
+  background: linear-gradient(135deg, var(--vert), var(--vert-doux));
+  color: var(--blanc); border: none; border-radius: 14px;
+  font-family: 'Jost', sans-serif; font-size: 1rem; font-weight: 600;
+  letter-spacing: .08em; cursor: pointer;
+  transition: transform .3s, box-shadow .3s;
+}
+.btn-submit:hover { transform: translateY(-2px); box-shadow: 0 12px 32px rgba(28,69,50,.3); }
+
+/* ===================== FOOTER ===================== */
+footer {
+  background: var(--vert);
+  color: rgba(255,255,255,.8);
+  padding: 60px 5% 30px;
+}
+.footer-inner { max-width: 1200px; margin: 0 auto; }
+.footer-top {
+  display: grid; grid-template-columns: 2fr 1fr 1fr;
+  gap: 60px; padding-bottom: 50px;
+  border-bottom: 1px solid rgba(255,255,255,.1);
+}
+.footer-brand .logo {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.8rem; font-weight: 700; color: var(--or-clair);
+  display: block; margin-bottom: 16px;
+}
+.footer-brand p { font-size: .9rem; line-height: 1.7; color: rgba(255,255,255,.6); max-width: 320px; }
+.footer-col h4 {
+  font-size: .8rem; letter-spacing: .18em; text-transform: uppercase;
+  color: var(--or-clair); margin-bottom: 20px; font-weight: 600;
+}
+.footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 12px; }
+.footer-col ul li a { color: rgba(255,255,255,.6); text-decoration: none; font-size: .88rem; transition: color .3s; }
+.footer-col ul li a:hover { color: var(--or-clair); }
+
+.footer-bottom {
+  padding-top: 28px; display: flex; align-items: center; justify-content: space-between;
+  font-size: .8rem; color: rgba(255,255,255,.4);
+}
+.footer-bottom a { color: var(--or-clair); text-decoration: none; }
+
+/* ===================== ANIMATIONS SCROLL ===================== */
+.reveal {
+  opacity: 0; transform: translateY(32px);
+  transition: opacity .8s ease, transform .8s ease;
+}
+.reveal.visible { opacity: 1; transform: translateY(0); }
+.reveal-left {
+  opacity: 0; transform: translateX(-32px);
+  transition: opacity .8s ease, transform .8s ease;
+}
+.reveal-left.visible { opacity: 1; transform: translateX(0); }
+.reveal-right {
+  opacity: 0; transform: translateX(32px);
+  transition: opacity .8s ease, transform .8s ease;
+}
+.reveal-right.visible { opacity: 1; transform: translateX(0); }
+
+/* ===================== RESPONSIVE ===================== */
+@media (max-width: 1024px) {
+  .hero-inner { grid-template-columns: 1fr; text-align: center; }
+  .hero-photo-wrap { justify-content: center; margin-top: 40px; }
+  .hero-desc { margin: 0 auto 40px; }
+  .hero-actions { justify-content: center; }
+  .hero-stat-pill { left: 50%; transform: translateX(-50%) translateY(0); bottom: -20px; }
+  .hero-stat-pill2 { top: -20px; right: -10px; }
+  .about-grid { grid-template-columns: 1fr; }
+  .about-photos { height: 360px; margin-bottom: 40px; }
+  .stats-grid { grid-template-columns: repeat(2, 1fr); }
+  .stat-card:nth-child(2) { border-right: none; }
+  .fondation-grid { grid-template-columns: 1fr 1fr; }
+  .zones-layout { grid-template-columns: 1fr; }
+  .pol-grid { grid-template-columns: 1fr; }
+  .contact-grid { grid-template-columns: 1fr; }
+  .footer-top { grid-template-columns: 1fr 1fr; }
+}
+
+@media (max-width: 768px) {
+  section { padding: 70px 5%; }
+  .nav-links { display: none; }
+  .hamburger { display: flex; }
+  nav { background: rgba(28,69,50,.95); }
+  .hero-inner { padding: 100px 5% 60px; }
+  .fondation-grid { grid-template-columns: 1fr; }
+  .galerie-grid { grid-template-columns: 1fr 1fr; }
+  .g-photo.span2 { grid-column: span 1; }
+  .fond-photo-section { grid-template-columns: 1fr 1fr; }
+  .fond-photo.tall { grid-row: span 1; aspect-ratio: 4/3; }
+  .contact-grid { gap: 40px; }
+  .footer-top { grid-template-columns: 1fr; gap: 40px; }
+  .footer-bottom { flex-direction: column; gap: 12px; text-align: center; }
+  .pol-photo-col img { height: 320px; }
+  .stats-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 500px) {
+  .hero-photo-frame { width: 280px; }
+  .galerie-grid { grid-template-columns: 1fr; }
+  .g-photo { aspect-ratio: 4/3; }
+  .about-photos { height: 300px; }
+  .ap-photo.main { width: 80%; height: 70%; }
+  .ap-photo.sec  { width: 55%; height: 48%; }
+}
+</style>
+</head>
+<body>
+
+<!-- ========== INTRO ========== -->
+<div id="intro">
+  <div class="intro-emblem">HRM</div>
+  <div class="intro-name">Honorat Rodéo Megnikpa</div>
+  <div class="intro-sub">Engagement · Vision · Proximité</div>
+  <div class="intro-bar"></div>
+</div>
+
+<!-- ========== NAV ========== -->
+<nav id="navbar">
+  <a href="#accueil" class="nav-logo">H. Rodéo Megnikpa</a>
+  <ul class="nav-links">
+    <li><a href="#apropos">À propos</a></li>
+    <li><a href="#fondation">Fondation</a></li>
+    <li><a href="#zones">Zones</a></li>
+    <li><a href="#politique">Vision</a></li>
+    <li><a href="#galerie">Galerie</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <button class="hamburger" id="menuBtn" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<div class="mobile-menu" id="mobileMenu">
+  <button class="mobile-close" id="menuClose">✕</button>
+  <a href="#accueil" onclick="closeMobile()">Accueil</a>
+  <a href="#apropos" onclick="closeMobile()">À propos</a>
+  <a href="#fondation" onclick="closeMobile()">Fondation</a>
+  <a href="#zones" onclick="closeMobile()">Zones d'action</a>
+  <a href="#politique" onclick="closeMobile()">Vision</a>
+  <a href="#galerie" onclick="closeMobile()">Galerie</a>
+  <a href="#contact" onclick="closeMobile()">Contact</a>
+</div>
+
+<!-- ========== HERO ========== -->
+<section id="accueil">
+  <div class="hero-pattern"></div>
+  <div class="hero-lines"></div>
+  <div class="hero-inner">
+    <div class="hero-content">
+      <div class="hero-badge">Lokossa · Mono · Bénin</div>
+      <h1 class="hero-title">
+        Honorat <span>Rodéo</span><br/>Megnikpa
+      </h1>
+      <p class="hero-desc">
+        Deuxième Adjoint au Maire de Lokossa, cadre de l'Union Progressiste le Renouveau et fondateur dévoué au service de son peuple dans le département du Mono.
+      </p>
+      <div class="hero-actions">
+        <a href="#fondation" class="btn-primary">Découvrir la Fondation</a>
+        <a href="#apropos" class="btn-ghost">Son parcours</a>
+      </div>
+    </div>
+
+    <div class="hero-photo-wrap">
+      <div class="hero-photo-frame">
+        <img src="pha.jpg" alt="Honorat Rodéo Megnikpa" onerror="this.style.background='linear-gradient(135deg,#276749,#1C4532)';this.style.minHeight='400px'" />
+        <div class="hero-stat-pill">
+          <strong>2020</strong>
+          <span>Élu au Conseil communal</span>
+        </div>
+        <div class="hero-stat-pill2">
+          <strong>UPR</strong>
+          <span>Mouvance présidentielle</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== À PROPOS ========== -->
+<section id="apropos">
+  <div class="section-inner">
+    <div class="about-grid">
+      <div class="about-photos reveal-left">
+        <img src="phb.jpg" class="ap-photo main" alt="Rodéo Megnikpa en action" onerror="this.style.background='linear-gradient(135deg,#48926E,#276749)'" />
+        <img src="phc.jpg" class="ap-photo sec" alt="Rodéo Megnikpa" onerror="this.style.background='linear-gradient(135deg,#D4A843,#B8860B)'" />
+        <div class="ap-badge">✦ Mono &amp; Couffo</div>
+      </div>
+      <div class="about-text reveal-right">
+        <div class="section-tag">À propos</div>
+        <h2 class="section-title">Un homme de <span>terrain</span> et de conviction</h2>
+        <div class="section-divider"></div>
+        <p>
+          <strong>Honorat Rodéo Megnikpa</strong> incarne une vision politique ancrée dans la proximité et le service. Natif du département du Mono, il a consacré son engagement à l'amélioration des conditions de vie des populations de Lokossa et des communes environnantes.
+        </p>
+        <p>
+          Alliant responsabilités institutionnelles et actions de terrain, il représente une nouvelle génération de leaders béninois qui associent stratégie politique nationale et exécution locale à impact direct.
+        </p>
+        <div class="about-roles">
+          <div class="role-item">
+            <div class="role-icon">🏛️</div>
+            <div class="role-text">
+              <strong>2e Adjoint au Maire — Lokossa</strong>
+              <span>Gestion communale · Politiques locales de développement</span>
+            </div>
+          </div>
+          <div class="role-item">
+            <div class="role-icon">🌿</div>
+            <div class="role-text">
+              <strong>Cadre UPR — 18ᵉ Circonscription</strong>
+              <span>Mobilisation électorale · Interface national–local</span>
+            </div>
+          </div>
+          <div class="role-item">
+            <div class="role-icon">🏥</div>
+            <div class="role-text">
+              <strong>CA Sanitaire Lokossa–Athiémé</strong>
+              <span>Représentant des maires depuis juillet 2024</span>
+            </div>
+          </div>
+          <div class="role-item">
+            <div class="role-icon">📜</div>
+            <div class="role-text">
+              <strong>Suppléant élu aux Législatives — janv. 2026</strong>
+              <span>UPR · 18ᵉ circonscription (Bopa, Lokossa, Houéyogbé)</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== CHIFFRES ========== -->
+<div id="chiffres">
+  <div class="stats-grid">
+    <div class="stat-card reveal">
+      <span class="stat-num" data-target="4">0</span>
+      <div class="stat-label">Communes couvertes</div>
+      <div class="stat-desc">Agamé · Koudo · Lokossa · Ouèdèmè</div>
+    </div>
+    <div class="stat-card reveal">
+      <span class="stat-num">2M+</span>
+      <div class="stat-label">FCFA investis</div>
+      <div class="stat-desc">Appui aux coopératives locales</div>
+    </div>
+    <div class="stat-card reveal">
+      <span class="stat-num">3</span>
+      <div class="stat-label">Axes de la Fondation</div>
+      <div class="stat-desc">Éducation · Solidarité · Économie</div>
+    </div>
+    <div class="stat-card reveal">
+      <span class="stat-num">100%</span>
+      <div class="stat-label">CEP honorés</div>
+      <div class="stat-desc">Établissements distingués en 2025</div>
+    </div>
+  </div>
+</div>
+
+<!-- ========== FONDATION ========== -->
+<section id="fondation">
+  <div class="section-inner">
+    <div style="text-align:center;" class="reveal">
+      <div class="section-tag">Fondation Rodéo Megnikpa</div>
+      <h2 class="section-title">Agir concrètement<br/>pour <span>les populations</span></h2>
+      <div class="section-divider" style="margin: 0 auto 20px;"></div>
+    </div>
+    <div class="fondation-intro reveal">
+      <p>La Fondation Rodéo Megnikpa constitue le principal levier d'influence sociale de son fondateur. Trois axes stratégiques guident ses actions pour un impact durable et mesurable sur les communautés du Mono.</p>
+    </div>
+
+    <div class="fondation-grid">
+      <div class="fond-card reveal">
+        <div class="fond-icon-wrap">🎓</div>
+        <h3>Éducation</h3>
+        <p>Promotion de l'excellence scolaire et valorisation des acteurs qui font avancer l'éducation au Bénin.</p>
+        <ul>
+          <li>Distinction des établissements ayant obtenu 100% de réussite au CEP (2025)</li>
+          <li>Remise de prix aux directeurs méritants</li>
+          <li>Soutien aux initiatives pédagogiques locales</li>
+        </ul>
+      </div>
+      <div class="fond-card reveal">
+        <div class="fond-icon-wrap">🤝</div>
+        <h3>Solidarité sociale</h3>
+        <p>Des actions régulières et ciblées pour les populations les plus vulnérables des zones d'intervention.</p>
+        <ul>
+          <li>Distributions de vivres et d'aides financières</li>
+          <li>Soutien aux veuves, personnes âgées et handicapées</li>
+          <li>Présence dans les villages d'Agamé, Koudo, Houin et Ouèdèmè Adja</li>
+        </ul>
+      </div>
+      <div class="fond-card reveal">
+        <div class="fond-icon-wrap">🌱</div>
+        <h3>Développement économique</h3>
+        <p>Renforcement des initiatives économiques locales pour une autonomisation durable des communautés.</p>
+        <ul>
+          <li>Appui financier aux coopératives et groupements féminins</li>
+          <li>Plus de 2 millions FCFA investis à Koudo</li>
+          <li>Accompagnement des micro-entrepreneurs locaux</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="fond-photo-section reveal">
+      <div class="fond-photo tall">
+        <img src="phd.jpg" alt="Action terrain Fondation" onerror="this.style.background='linear-gradient(135deg,#1C4532,#276749)'" />
+        <div class="fond-photo-caption">Actions de terrain — Koudo</div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:16px;">
+        <div class="fond-photo">
+          <img src="phe.jpg" alt="Distribution de vivres" onerror="this.style.background='linear-gradient(135deg,#D4A843,#B8860B)'" />
+          <div class="fond-photo-caption">Distribution de vivres — Agamé</div>
+        </div>
+        <div class="fond-photo">
+          <img src="phf.jpg" alt="Remise de prix CEP" onerror="this.style.background='linear-gradient(135deg,#48926E,#1C4532)'" />
+          <div class="fond-photo-caption">Distinction CEP 100% — 2025</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== ZONES ========== -->
+<section id="zones">
+  <div class="section-inner">
+    <div class="zones-layout">
+      <div class="reveal-left">
+        <div class="zones-map-placeholder">
+          <div class="zone-item">
+            <div class="zone-num">1</div>
+            <div>
+              <div class="zone-name">Lokossa — Centre opérationnel</div>
+              <div class="zone-desc">Pilotage politique, gestion municipale et coordination des actions communales.</div>
+            </div>
+          </div>
+          <div class="zone-item">
+            <div class="zone-num">2</div>
+            <div>
+              <div class="zone-name">Agamé</div>
+              <div class="zone-desc">Actions éducatives renforcées et programme de solidarité sociale permanente.</div>
+            </div>
+          </div>
+          <div class="zone-item">
+            <div class="zone-num">3</div>
+            <div>
+              <div class="zone-name">Koudo</div>
+              <div class="zone-desc">Soutien économique aux coopératives et groupements féminins. Plus de 2 M FCFA mobilisés.</div>
+            </div>
+          </div>
+          <div class="zone-item">
+            <div class="zone-num">4</div>
+            <div>
+              <div class="zone-name">Ouèdèmè Adja</div>
+              <div class="zone-desc">Mobilisation politique active et programme d'assistance sociale aux ménages vulnérables.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="zones-right reveal-right">
+        <div class="section-tag">Implantation territoriale</div>
+        <h2 class="section-title">Une présence <span>forte</span> sur le terrain</h2>
+        <div class="section-divider"></div>
+        <p>L'influence de Rodéo Megnikpa repose sur une cartographie précise de l'action locale. Chaque zone de sa circonscription bénéficie d'une stratégie adaptée combinant soutien institutionnel, accompagnement social et mobilisation communautaire.</p>
+        <p>Cette approche hybride — politique et sociale — lui confère une position dominante et une légitimité forte auprès des jeunes, des femmes et des communautés rurales du département du Mono.</p>
+        <div style="margin-top:32px;">
+          <a href="#contact" class="btn-primary" style="background:var(--vert);color:var(--or-clair);box-shadow:0 8px 24px rgba(28,69,50,.25);">Nous rejoindre</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== VISION POLITIQUE ========== -->
+<section id="politique">
+  <div class="section-inner pol-content">
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:70px;align-items:center;" class="pol-layout">
+      <div>
+        <div class="section-tag">Vision politique</div>
+        <h2 class="section-title" style="color:var(--blanc);">Un engagement<br/>pour le <span>Bénin</span></h2>
+        <div class="section-divider"></div>
+        <div class="pol-grid">
+          <div class="pol-card reveal">
+            <div class="pol-card-icon">🏛️</div>
+            <h3>Législatives 2026</h3>
+            <p>Mobilisation de la base électorale dans la 18ᵉ circonscription pour consolider et amplifier l'influence de l'UPR dans le Mono.</p>
+            <span class="pol-tag">Janvier 2026</span>
+          </div>
+          <div class="pol-card reveal">
+            <div class="pol-card-icon">🇧🇯</div>
+            <h3>Présidentielle 2026</h3>
+            <p>Implication active dans les campagnes de terrain. Interface stratégique entre le pouvoir central et les réalités locales.</p>
+            <span class="pol-tag">Avril 2026</span>
+          </div>
+          <div class="pol-card reveal">
+            <div class="pol-card-icon">🌿</div>
+            <h3>Développement local</h3>
+            <p>Porteur d'une vision de développement intégré qui allie croissance économique, cohésion sociale et gouvernance de proximité.</p>
+            <span class="pol-tag">Long terme</span>
+          </div>
+          <div class="pol-card reveal">
+            <div class="pol-card-icon">👥</div>
+            <h3>Cibles prioritaires</h3>
+            <p>Jeunes, femmes et communautés rurales constituent le cœur de sa stratégie de mobilisation et d'impact social.</p>
+            <span class="pol-tag">Mono · Couffo</span>
+          </div>
+        </div>
+      </div>
+      <div class="pol-photo-col reveal-right">
+        <img src="phb.jpg" alt="Rodéo Megnikpa vision politique" onerror="this.style.background='linear-gradient(135deg,rgba(255,255,255,.1),rgba(255,255,255,.03))';this.style.display='block'" />
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== GALERIE ========== -->
+<section id="galerie">
+  <div class="section-inner">
+    <div style="text-align:center;margin-bottom:50px;" class="reveal">
+      <div class="section-tag">Galerie</div>
+      <h2 class="section-title">En images,<br/>ses <span>actions</span></h2>
+      <div class="section-divider" style="margin:0 auto;"></div>
+    </div>
+    <div class="galerie-grid reveal">
+      <div class="g-photo span2" style="aspect-ratio:16/7;">
+        <img src="pha.jpg" alt="Honorat Rodéo Megnikpa" onerror="this.style.background='linear-gradient(135deg,#1C4532,#276749)'" />
+        <div class="g-overlay">Portrait officiel</div>
+      </div>
+      <div class="g-photo" style="aspect-ratio:3/4;">
+        <img src="phb.jpg" alt="Action terrain" onerror="this.style.background='linear-gradient(135deg,#276749,#48926E)'" />
+        <div class="g-overlay">Sur le terrain</div>
+      </div>
+      <div class="g-photo" style="aspect-ratio:3/4;">
+        <img src="phc.jpg" alt="Rencontre communautaire" onerror="this.style.background='linear-gradient(135deg,#B8860B,#D4A843)'" />
+        <div class="g-overlay">Rencontre communautaire</div>
+      </div>
+      <div class="g-photo" style="aspect-ratio:3/4;">
+        <img src="phd.jpg" alt="Fondation" onerror="this.style.background='linear-gradient(135deg,#1C4532,#B8860B)'" />
+        <div class="g-overlay">Fondation en action</div>
+      </div>
+      <div class="g-photo span2" style="aspect-ratio:16/7;">
+        <img src="phe.jpg" alt="Distribution vivres" onerror="this.style.background='linear-gradient(135deg,#48926E,#1C4532)'" />
+        <div class="g-overlay">Distribution de vivres — Agamé</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== CONTACT ========== -->
+<section id="contact">
+  <div class="section-inner">
+    <div class="contact-grid">
+      <div class="contact-info reveal-left">
+        <div class="section-tag">Contact</div>
+        <h2 class="section-title">Ensemble,<br/><span>construisons</span></h2>
+        <div class="section-divider"></div>
+        <p>Vous souhaitez rejoindre le mouvement, collaborer avec la Fondation ou entrer en contact avec les équipes de Honorat Rodéo Megnikpa ? Nous vous répondons dans les meilleurs délais.</p>
+        <div class="contact-items">
+          <div class="c-item">
+            <div class="c-icon">📍</div>
+            <div>
+              <div class="c-label">Localisation</div>
+              <div class="c-val">Lokossa, Département du Mono — Bénin</div>
+            </div>
+          </div>
+          <div class="c-item">
+            <div class="c-icon">🌍</div>
+            <div>
+              <div class="c-label">Zones d'action</div>
+              <div class="c-val">18ᵉ Circonscription (Bopa, Lokossa, Houéyogbé)</div>
+            </div>
+          </div>
+          <div class="c-item">
+            <div class="c-icon">📘</div>
+            <div>
+              <div class="c-label">Page officielle</div>
+              <div class="c-val">
+                <a href="https://www.facebook.com/profile.php?id=61588595433326" target="_blank" style="color:var(--vert);font-weight:600;">Rodéo Megnikpa — Facebook</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="contact-form-wrap reveal-right">
+        <h3>Envoyez un message</h3>
+        <div class="form-group">
+          <label>Nom complet</label>
+          <input type="text" placeholder="Votre nom et prénom" />
+        </div>
+        <div class="form-group">
+          <label>Téléphone / Email</label>
+          <input type="text" placeholder="+229 XX XX XX XX ou votre email" />
+        </div>
+        <div class="form-group">
+          <label>Objet</label>
+          <select>
+            <option>Rejoindre le mouvement</option>
+            <option>Collaborer avec la Fondation</option>
+            <option>Demande de soutien</option>
+            <option>Partenariat</option>
+            <option>Autre</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Votre message</label>
+          <textarea placeholder="Décrivez votre démarche en quelques mots..."></textarea>
+        </div>
+        <button class="btn-submit" onclick="this.textContent='✓ Message envoyé !';this.style.background='linear-gradient(135deg,#B8860B,#D4A843)';setTimeout(()=>{this.textContent='Envoyer le message';this.style.background=''},3000)">
+          Envoyer le message
+        </button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== FOOTER ========== -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <span class="logo">H. Rodéo Megnikpa</span>
+        <p>Deuxième Adjoint au Maire de Lokossa, cadre de l'UPR et fondateur dévoué au service des populations du département du Mono, au Bénin.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Navigation</h4>
+        <ul>
+          <li><a href="#apropos">À propos</a></li>
+          <li><a href="#fondation">La Fondation</a></li>
+          <li><a href="#zones">Zones d'action</a></li>
+          <li><a href="#politique">Vision politique</a></li>
+          <li><a href="#galerie">Galerie</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Actions</h4>
+        <ul>
+          <li><a href="#fondation">Éducation</a></li>
+          <li><a href="#fondation">Solidarité sociale</a></li>
+          <li><a href="#fondation">Développement économique</a></li>
+          <li><a href="#contact">Nous rejoindre</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2025 Honorat Rodéo Megnikpa — Tous droits réservés</span>
+      <span>Lokossa · Mono · <a href="https://www.facebook.com/profile.php?id=61588595433326" target="_blank">Facebook officiel</a></span>
+    </div>
+  </div>
+</footer>
+
+<!-- ========== SCRIPTS ========== -->
+<script>
+/* --- Intro --- */
+window.addEventListener('load', () => {
+  setTimeout(() => {
+    document.getElementById('intro').classList.add('fade-out');
+    setTimeout(() => { document.getElementById('intro').remove(); }, 900);
+  }, 3000);
+});
+
+/* --- Navbar scroll --- */
+const navbar = document.getElementById('navbar');
+window.addEventListener('scroll', () => {
+  navbar.classList.toggle('scrolled', window.scrollY > 60);
+});
+
+/* --- Mobile menu --- */
+document.getElementById('menuBtn').addEventListener('click', () => {
+  document.getElementById('mobileMenu').classList.add('open');
+});
+document.getElementById('menuClose').addEventListener('click', closeMobile);
+function closeMobile() {
+  document.getElementById('mobileMenu').classList.remove('open');
+}
+
+/* --- Scroll reveal --- */
+const revealEls = document.querySelectorAll('.reveal, .reveal-left, .reveal-right');
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.classList.add('visible');
+      observer.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+revealEls.forEach(el => observer.observe(el));
+
+/* --- Stagger children --- */
+document.querySelectorAll('.fondation-grid, .pol-grid, .stats-grid').forEach(grid => {
+  Array.from(grid.children).forEach((child, i) => {
+    child.style.transitionDelay = `${i * 0.12}s`;
+  });
+});
+
+/* --- Counter animation --- */
+function animateCounter(el) {
+  const target = parseInt(el.dataset.target);
+  if (!target) return;
+  let start = 0;
+  const step = () => {
+    start += Math.ceil(target / 40);
+    if (start >= target) { el.textContent = target; return; }
+    el.textContent = start;
+    requestAnimationFrame(step);
+  };
+  requestAnimationFrame(step);
+}
+const counterObs = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      animateCounter(e.target);
+      counterObs.unobserve(e.target);
+    }
+  });
+});
+document.querySelectorAll('[data-target]').forEach(el => counterObs.observe(el));
+
+/* --- Smooth section padding for fixed nav --- */
+document.querySelectorAll('a[href^="#"]').forEach(a => {
+  a.addEventListener('click', e => {
+    const id = a.getAttribute('href');
+    const target = document.querySelector(id);
+    if (!target) return;
+    e.preventDefault();
+    const offset = target.getBoundingClientRect().top + window.scrollY - 80;
+    window.scrollTo({ top: offset, behavior: 'smooth' });
+  });
+});
+
+/* --- Responsive pol-layout --- */
+function checkPolLayout() {
+  const layout = document.querySelector('.pol-layout');
+  if (!layout) return;
+  if (window.innerWidth <= 768) {
+    layout.style.gridTemplateColumns = '1fr';
+  } else {
+    layout.style.gridTemplateColumns = '1fr 1fr';
+  }
+}
+window.addEventListener('resize', checkPolLayout);
+checkPolLayout();
+</script>
+</body>
+</html>
